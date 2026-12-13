@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Pixel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#efe9ee; --surface:#f8f4f6; --fg:#1b1226; --muted:#5a4e67; --line:#cfc3d3; --accent:#c23a52; --on-accent:#ffffff; --violet:#3a2a55;
+  --display:'Pixelify Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --body:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#140d1f;--surface:#1d1330;--fg:#efe7f0;--muted:#aa9db9;--line:#3a2c52;--accent:#ff5a74;--on-accent:#1b1226;--violet:#b9a6e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140d1f;--surface:#1d1330;--fg:#efe7f0;--muted:#aa9db9;--line:#3a2c52;--accent:#ff5a74;--on-accent:#1b1226;--violet:#b9a6e6;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+[dir=rtl] .eyebrow{letter-spacing:0}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.25rem/1 var(--display);text-decoration:none}
+.px{width:12px;height:12px;background:var(--accent);display:inline-block;flex:none}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{padding:8px 12px;text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.ctl{font:600 .8rem/1 var(--body);background:transparent;color:var(--fg);border:1px solid var(--line);padding:8px 10px;cursor:pointer;min-width:40px}
+.ctl:hover{border-color:var(--accent);color:var(--accent)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#grid{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;padding-block:clamp(56px,11vw,128px) clamp(56px,9vw,104px);display:flex;flex-direction:column;gap:24px;align-items:flex-start;pointer-events:none}
+.hero-in a,.hero-in button{pointer-events:auto}
+.hero h1{font-size:clamp(2.6rem,9vw,6rem);max-width:12ch}
+.hero .sub{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--muted);max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;font:600 .95rem/1 var(--body);text-decoration:none;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+
+/* game */
+section{padding-block:clamp(56px,8vw,96px)}
+.sec-h{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.sec-h h2{font-size:clamp(1.9rem,4.6vw,3rem)}
+.game{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,56px);align-items:start}
+.stage{background:var(--surface);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.hero-sprite{display:flex;justify-content:center;align-items:flex-end;min-height:150px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:16px 16px;background-position:center bottom;padding:18px 0 0;border-bottom:2px solid var(--fg)}
+.hero-sprite img{width:150px;height:auto;display:block;animation:bob 2.4s steps(4) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.game-body{display:flex;flex-direction:column;gap:22px;min-width:0}
+.game-body h3{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.status{display:inline-flex;align-items:center;gap:8px;font:600 .8rem/1 var(--body);padding:7px 10px;border:1px solid var(--line);width:fit-content}
+.status .px{width:8px;height:8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0;font-size:.95rem}
+dt{color:var(--muted)} dd{margin:0;font-weight:500}
+
+/* studio */
+.studio{background:var(--surface);border-block:1px solid var(--line)}
+.studio-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,72px)}
+.studio-grid>p{font-size:1.15rem;color:var(--muted)}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,40px);margin-top:48px}
+.pr div{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--fg);padding-top:16px;min-width:0}
+.pr h3{font-size:1.3rem}
+.pr p{color:var(--muted);font-size:.97rem}
+
+/* contact */
+.contact{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.contact h2{font-size:clamp(1.9rem,4.6vw,3rem)}
+.mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mail code{font:600 1.1rem/1 var(--body);padding:13px 16px;border:1px dashed var(--fg);user-select:all;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .game,.studio-grid{grid-template-columns:minmax(0,1fr)}
+  .pr{grid-template-columns:minmax(0,1fr)}
+  nav a{padding:8px}
+}
+@media (max-width:480px){nav a{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-sprite img{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="hero" id="top">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="One Pixel" lang="en" dir="ltr"><span class="px"></span>One Pixel</a>
+      <nav>
+        <a href="#games" data-t="nav_games"></a>
+        <a href="#studio" data-t="nav_studio"></a>
+        <a href="#contact" data-t="nav_contact"></a>
+        <button class="ctl" id="lang" type="button" aria-label="Language"></button>
+        <button class="ctl" id="theme" type="button" aria-label="Theme">◐</button>
+      </nav>
+    </header>
+    <div class="hero-in">
+      <span class="eyebrow" data-t="kicker"></span>
+      <h1 data-t="h1"></h1>
+      <p class="sub" data-t="sub"></p>
+      <div class="cta">
+        <a class="btn primary" href="#games" data-t="cta1"></a>
+        <a class="btn" href="#contact" data-t="cta2"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="games"><div class="wrap">
+  <div class="sec-h"><span class="eyebrow" data-t="g_eyebrow"></span><h2 data-t="g_h"></h2></div>
+  <div class="game">
+    <div class="stage">
+      <div class="hero-sprite"><img src="hero.png" alt="" width="112" height="103"></div>
+    </div>
+    <div class="game-body">
+      <span class="status"><span class="px"></span><span data-t="status"></span></span>
+      <h3 lang="en" dir="ltr">The Last Origami</h3>
+      <p data-t="g_p"></p>
+      <p data-t="focus"></p>
+      <dl>
+        <dt data-t="k_genre"></dt><dd data-t="v_genre"></dd>
+        <dt data-t="k_plat"></dt><dd data-t="v_plat"></dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="studio" id="studio"><div class="wrap">
+  <div class="studio-grid">
+    <div class="sec-h" style="margin:0"><span class="eyebrow" data-t="s_eyebrow"></span><h2 data-t="s_h"></h2></div>
+    <p data-t="s_p"></p>
+  </div>
+  <div class="pr">
+    <div><h3 data-t="p1h"></h3><p data-t="p1"></p></div>
+    <div><h3 data-t="p2h"></h3><p data-t="p2"></p></div>
+    <div><h3 data-t="p3h"></h3><p data-t="p3"></p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <span class="eyebrow" data-t="c_eyebrow"></span>
+  <h2 data-t="c_h"></h2>
+  <p data-t="c_p"></p>
+  <div class="mail"><code id="addr">one-pixel@one-pixel-stodio.com</code><button class="btn" id="copy" type="button"></button></div>
+</div></section>
+
+<footer class="wrap"><span data-t="foot"></span><span lang="en" dir="ltr">© 2026 One Pixel</span></footer>
+
+<script>
+const T={
+ar:{nav_games:'الألعاب',nav_studio:'الاستوديو',nav_contact:'تواصل',kicker:'استوديو ألعاب مستقل',h1:'بكسل واحد. عالم كامل.',sub:'نصنع ألعابًا صغيرة الحجم وكبيرة الإحساس، بأيدٍ قليلة وانتباه كبير لكل إطار.',cta1:'شاهد لعبتنا',cta2:'تواصل معنا',
+g_eyebrow:'لعبتنا الأولى',g_h:'عالم من ورق، وبطل واحد',g_p:'في The Last Origami تلعب بطلًا صغيرًا بوشاح أحمر، في عالم كله مطوي من الورق.',
+focus:'وضع التركيز: كل ضربة تشحن 0.4 ثانية، حتى ثانيتين من الوقت البطيء، وتوقفه متى شئت.',
+k_genre:'النوع',v_genre:'أكشن',k_plat:'المنصة',v_plat:'المتصفح',status:'قيد التطوير',
+s_eyebrow:'عن الاستوديو',s_h:'نبدأ من بكسل',s_p:'One Pixel استوديو صغير يؤمن أن بكسلًا واحدًا في مكانه الصحيح يكفي ليحرّك لاعبًا. نبدأ من فكرة واحدة، نبنيها حتى تُلعب، ثم نصقلها حتى تُحَسّ.',
+p1h:'ابدأ صغيرًا',p1:'نختبر كل فكرة بأبسط شكل ممكن قبل أن نزيّنها.',p2h:'العب أولًا',p2:'لا تدخل ميزة إلى اللعبة قبل أن تُجرَّب باليد.',p3h:'الإحساس قبل الحجم',p3:'نقيس اللعبة بما تحسّه اليد، لا بعدد الملفات.',
+c_eyebrow:'تواصل',c_h:'تحب أن نتحدث؟',c_p:'للتعاون أو الصحافة أو تجربة نسخة اللعب المبكرة.',copy:'انسخ البريد',copied:'تم النسخ',foot:'صُنع ببكسل واحد في كل مرة.'},
+en:{nav_games:'Games',nav_studio:'Studio',nav_contact:'Contact',kicker:'Independent game studio',h1:'One pixel. A whole world.',sub:'We make small games with a big feel, with few hands and close attention to every frame.',cta1:'See our game',cta2:'Get in touch',
+g_eyebrow:'Our first game',g_h:'A paper world, one hero',g_p:'In The Last Origami you play a small hero in a red scarf, in a world folded entirely from paper.',
+focus:'Focus mode: each hit charges 0.4 seconds, up to two seconds of slow motion, and you can stop it whenever you like.',
+k_genre:'Genre',v_genre:'Action',k_plat:'Platform',v_plat:'Browser',status:'In development',
+s_eyebrow:'About the studio',s_h:'We start from one pixel',s_p:'One Pixel is a small studio that believes a single pixel in the right place is enough to move a player. We start with one idea, build it until it plays, then polish it until it feels right.',
+p1h:'Start small',p1:'We test every idea in its simplest form before we dress it up.',p2h:'Play first',p2:'No feature goes into the game before someone has tried it by hand.',p3h:'Feel over size',p3:'We measure a game by what the hands feel, not by how many files it has.',
+c_eyebrow:'Contact',c_h:'Want to talk?',c_p:'For collaboration, press, or the early playtest build.',copy:'Copy email',copied:'Copied',foot:'Made one pixel at a time.'}
+};
+const root=document.documentElement;
+let lang='ar';
+try{const s=localStorage.getItem('op-lang');if(s==='en'||s==='ar')lang=s}catch(e){}
+function applyLang(){
+  const d=T[lang];root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=d[el.dataset.t]});
+  document.getElementById('lang').textContent=lang==='ar'?'EN':'عربي';
+  document.getElementById('copy').textContent=d.copy;
+  try{localStorage.setItem('op-lang',lang)}catch(e){}
+}
+document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang()};
+document.getElementById('theme').onclick=()=>{
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+};
+applyLang();
+
+/* copy email */
+document.getElementById('copy').onclick=async function(){
+  const t=document.getElementById('addr');
+  try{await navigator.clipboard.writeText(t.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  this.textContent=T[lang].copied;setTimeout(()=>{this.textContent=T[lang].copy},1600);
+};
+
+/* hero: a grid that grows from one red pixel */
+(function(){
+  const cv=document.getElementById('grid'),ctx=cv.getContext('2d'),S=14,G=2;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w=0,h=0,dpr=1,mx=-999,my=-999,t0=performance.now();
+  function size(){dpr=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  const hero=cv.parentElement;
+  hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  hero.addEventListener('pointerleave',()=>{mx=my=-999});
+  const hash=(x,y)=>{const n=Math.sin(x*12.9898+y*78.233)*43758.5453;return n-Math.floor(n)};
+  let tick=0,fg='#000',ac='#c00';
+  function frame(now){
+    if(tick++%20===0){const cs=getComputedStyle(document.documentElement);fg=cs.getPropertyValue('--fg').trim()||fg;ac=cs.getPropertyValue('--accent').trim()||ac}
+    const k=reduce?1:Math.min(1,(now-t0)/2200),e=1-Math.pow(1-k,3),maxR=Math.hypot(w,h)*.75,R=e*maxR;
+    ctx.clearRect(0,0,w,h);
+    const cols=Math.ceil(w/S),rows=Math.ceil(h/S),cx=w/2,cy=h*.45;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const x=c*S,y=r*S,px=x+S/2,py=y+S/2,d=Math.hypot(px-cx,py-cy);
+      let a=0,col=fg;
+      if(d<R){a=.05+.07*hash(c,r)+(.03*Math.sin(now/900+c*.4+r*.3))}
+      if(k<1&&Math.abs(d-R)<S*1.6){a=.55;col=ac}
+      const dm=Math.hypot(px-mx,py-my);
+      if(dm<110&&d<R){a=Math.max(a,(1-dm/110)*.75);col=ac}
+      if(a>0){ctx.globalAlpha=Math.max(0,a);ctx.fillStyle=col;ctx.fillRect(x+G/2,y+G/2,S-G,S-G)}
+    }
+    ctx.globalAlpha=1;ctx.fillStyle=ac;const o=Math.round(cx/S)*S-S/2,p=Math.round(cy/S)*S-S/2;ctx.fillRect(o,p,S,S);
+    if(!reduce||tick<2)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
